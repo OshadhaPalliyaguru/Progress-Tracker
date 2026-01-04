@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Masterplan Mentor</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="hero">
+    <div>
+      <p class="eyebrow">Jan 3 - Apr 1, 2026</p>
+      <h1>Masterplan Mentor</h1>
+      <p class="lede">Progress-as-a-game for your backend, full-stack, and DSA grind. Ships on GitHub Pages, runs offline.</p>
+      <div class="pill-row">
+        <span class="pill" id="countdown"></span>
+        <span class="pill" id="week-level"></span>
+      </div>
+    </div>
+    <div class="score">
+      <div class="score-item">
+        <p class="label">Readiness</p>
+        <p class="score-value" id="readiness">0%</p>
+      </div>
+      <div class="score-item">
+        <p class="label">HP</p>
+        <div class="bar"><div class="bar-fill" id="hp-bar"></div></div>
+        <p class="mini" id="hp-text">100 / 100</p>
+      </div>
+      <div class="score-item">
+        <p class="label">Streak</p>
+        <p class="score-value" id="streak">0 🔥</p>
+        <p class="mini" id="streak-best">Best: 0</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="grid">
+    <section class="card">
+      <div class="card-head">
+        <h2>Daily Check-In</h2>
+        <span class="tag" id="today-tag"></span>
+      </div>
+      <form id="checkin-form" class="form">
+        <label>Wake time
+          <input type="time" name="wake" required />
+        </label>
+        <label class="row">
+          <span>Morning deep work done?</span>
+          <input type="checkbox" name="morning" />
+        </label>
+        <label class="row">
+          <span>Evening build/DSA block done?</span>
+          <input type="checkbox" name="evening" />
+        </label>
+        <label>DSA problems solved
+          <input type="number" name="dsa" min="0" max="10" value="0" />
+        </label>
+        <label>Mood / energy (1-5)
+          <input type="range" name="mood" min="1" max="5" value="3" />
+        </label>
+        <label>Notes
+          <textarea name="notes" rows="2" placeholder="What worked / what broke"></textarea>
+        </label>
+        <button type="submit">Log day</button>
+      </form>
+      <div class="mentor" id="mentor"></div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>Today Focus</h2>
+        <span class="tag" id="focus-tag"></span>
+      </div>
+      <ul class="list" id="focus-list"></ul>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>Levels (weeks)</h2>
+        <span class="tag">Jan - Apr</span>
+      </div>
+      <div id="levels" class="levels"></div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>End-of-day Quiz</h2>
+        <span class="tag">Mentor checks</span>
+      </div>
+      <form id="quiz-form" class="quiz">
+        <div id="quiz-questions"></div>
+        <button type="submit">Submit answers</button>
+        <p class="mini" id="quiz-result"></p>
+      </form>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>Logs</h2>
+        <span class="tag">Recent</span>
+      </div>
+      <div id="log"></div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>Config</h2>
+        <span class="tag">Notifications</span>
+      </div>
+      <form id="settings-form" class="form">
+        <label>Email for nags
+          <input type="email" name="email" placeholder="you@example.com" />
+        </label>
+        <label>Timezone (IANA)
+          <input type="text" name="tz" placeholder="Asia/Colombo" />
+        </label>
+        <label>Mentor tone
+          <select name="tone">
+            <option value="normal">Normal</option>
+            <option value="hard">Hard</option>
+            <option value="savage">Savage</option>
+          </select>
+        </label>
+        <p class="mini">Email is stored locally; notifications run in-browser. For real emails, plug EmailJS keys in app.js later.</p>
+        <button type="submit">Save config</button>
+      </form>
+      <div class="export">
+        <button id="export">Export data</button>
+        <label class="import">
+          Import JSON
+          <input type="file" id="import" accept="application/json" />
+        </label>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Ships static. Host on GitHub Pages. Stay consistent; mentor mode will roast you.</p>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>
